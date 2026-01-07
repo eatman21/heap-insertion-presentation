@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max-Heap Insertion: Interactive Presentation</title>
+
+    <!-- Reveal.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css" id="theme">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/heap-visualizer.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section data-background-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                <h1>Max-Heap Insertion</h1>
+                <h3>A Visual Journey</h3>
+                <p>Understanding heap data structures through interactive visualization</p>
+            </section>
+
+            <!-- Slide 2: What is a Heap? -->
+            <section>
+                <h2>What is a Heap?</h2>
+                <div class="content-box">
+                    <h3>Definition</h3>
+                    <p>A <strong>heap</strong> is a specialized tree-based data structure that satisfies the heap property.</p>
+
+                    <h3>Max-Heap Properties</h3>
+                    <ul>
+                        <li><strong>Complete Binary Tree</strong>: All levels are fully filled except possibly the last</li>
+                        <li><strong>Max-Heap Property</strong>: Parent ≥ Children</li>
+                        <li><strong>Array Representation</strong>: Efficient storage using indices</li>
+                    </ul>
+
+                    <div class="formula-box">
+                        <p><strong>Index Formulas:</strong></p>
+                        <p>Parent: <code>⌊(i-1)/2⌋</code> | Left Child: <code>2i+1</code> | Right Child: <code>2i+2</code></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Why Heaps Matter? -->
+            <section>
+                <h2>Why Heaps Matter?</h2>
+                <div class="two-column">
+                    <div>
+                        <h3>Use Cases</h3>
+                        <ul>
+                            <li><strong>Priority Queues</strong>: Always access highest priority element</li>
+                            <li><strong>Heap Sort</strong>: Efficient O(n log n) sorting</li>
+                            <li><strong>Task Scheduling</strong>: CPU scheduling algorithms</li>
+                            <li><strong>Graph Algorithms</strong>: Dijkstra's, Prim's MST</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Time Complexity</h3>
+                        <table class="complexity-table">
+                            <tr>
+                                <th>Operation</th>
+                                <th>Time</th>
+                            </tr>
+                            <tr>
+                                <td>Insert</td>
+                                <td>O(log n)</td>
+                            </tr>
+                            <tr>
+                                <td>Get Max</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Extract Max</td>
+                                <td>O(log n)</td>
+                            </tr>
+                            <tr>
+                                <td>Build Heap</td>
+                                <td>O(n)</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Insertion Algorithm Overview -->
+            <section>
+                <h2>Insertion Algorithm Overview</h2>
+                <div class="algorithm-box">
+                    <h3>Pseudocode</h3>
+                    <pre><code class="language-plaintext">function INSERT(heap, value):
+    1. Add value to the end of the heap array
+    2. Set currentIndex = last index
+
+    3. While currentIndex > 0:
+        a. Calculate parentIndex = ⌊(currentIndex - 1) / 2⌋
+        b. If heap[currentIndex] > heap[parentIndex]:
+            - Swap heap[currentIndex] with heap[parentIndex]
+            - Set currentIndex = parentIndex
+        c. Else:
+            - Break (heap property satisfied)
+
+    4. Return heap</code></pre>
+                </div>
+                <p class="highlight-text">The key idea: Add to end, then "bubble up" until heap property is restored</p>
+            </section>
+
+            <!-- Slide 5: Step 1 - Add to End -->
+            <section>
+                <h2>Step 1: Add to End</h2>
+                <p>New elements are always added at the next available position (maintaining complete tree property)</p>
+                <div class="demo-container" id="step1-demo">
+                    <div class="visual-placeholder">
+                        <svg width="600" height="300" style="background: rgba(255,255,255,0.05); border-radius: 8px;">
+                            <!-- Example initial heap -->
+                            <line x1="300" y1="60" x2="200" y2="130" stroke="#667eea" stroke-width="2"/>
+                            <line x1="300" y1="60" x2="400" y2="130" stroke="#667eea" stroke-width="2"/>
+                            <line x1="200" y1="130" x2="150" y2="200" stroke="#667eea" stroke-width="2"/>
+                            <line x1="200" y1="130" x2="250" y2="200" stroke="#667eea" stroke-width="2"/>
+                            <line x1="400" y1="130" x2="350" y2="200" stroke="#667eea" stroke-width="2"/>
+
+                            <circle cx="300" cy="60" r="30" fill="#667eea" stroke="#fff" stroke-width="2"/>
+                            <text x="300" y="68" text-anchor="middle" fill="white" font-size="20" font-weight="bold">50</text>
+
+                            <circle cx="200" cy="130" r="30" fill="#667eea" stroke="#fff" stroke-width="2"/>
+                            <text x="200" y="138" text-anchor="middle" fill="white" font-size="20" font-weight="bold">30</text>
+
+                            <circle cx="400" cy="130" r="30" fill="#667eea" stroke="#fff" stroke-width="2"/>
+                            <text x="400" y="138" text-anchor="middle" fill="white" font-size="20" font-weight="bold">40</text>
+
+                            <circle cx="150" cy="200" r="30" fill="#667eea" stroke="#fff" stroke-width="2"/>
+                            <text x="150" y="208" text-anchor="middle" fill="white" font-size="20" font-weight="bold">10</text>
+
+                            <circle cx="250" cy="200" r="30" fill="#667eea" stroke="#fff" stroke-width="2"/>
+                            <text x="250" y="208" text-anchor="middle" fill="white" font-size="20" font-weight="bold">20</text>
+
+                            <circle cx="350" cy="200" r="30" fill="#667eea" stroke="#fff" stroke-width="2"/>
+                            <text x="350" y="208" text-anchor="middle" fill="white" font-size="20" font-weight="bold">35</text>
+
+                            <!-- New element (highlighted) -->
+                            <line x1="400" y1="130" x2="450" y2="200" stroke="#10b981" stroke-width="3"/>
+                            <circle cx="450" cy="200" r="30" fill="#10b981" stroke="#fff" stroke-width="3"/>
+                            <text x="450" y="208" text-anchor="middle" fill="white" font-size="20" font-weight="bold">45</text>
+                            <text x="450" y="245" text-anchor="middle" fill="#10b981" font-size="16" font-weight="bold">New!</text>
+                        </svg>
+                    </div>
+                    <p class="step-description">Value 45 added at index 6 (next available position)</p>
+                </div>
+            </section>
+
+            <!-- Slide 6: Step 2 - Compare & Bubble Up -->
+            <section>
+                <h2>Step 2: Compare & Bubble Up</h2>
+                <p>Compare new element with parent. If new > parent, swap and continue.</p>
+                <div class="demo-container">
+                    <div class="bubble-up-steps">
+                        <div class="step-box">
+                            <h4>Comparison 1</h4>
+                            <p>45 > 40? <span class="result-yes">YES</span></p>
+                            <p class="action">→ Swap 45 with 40</p>
+                        </div>
+                        <div class="step-box">
+                            <h4>Comparison 2</h4>
+                            <p>45 > 50? <span class="result-no">NO</span></p>
+                            <p class="action">→ Stop (heap property satisfied)</p>
+                        </div>
+                    </div>
+                    <p class="highlight-text">Maximum swaps = tree height = ⌈log₂(n)⌉</p>
+                </div>
+            </section>
+
+            <!-- Slide 7: Complete Example -->
+            <section>
+                <h2>Complete Example</h2>
+                <p>Watch the full insertion process for value 55</p>
+                <div class="example-controls">
+                    <button class="btn-primary" onclick="demonstrateExample()">▶ Play Animation</button>
+                    <button class="btn-secondary" onclick="resetExample()">↻ Reset</button>
+                </div>
+                <div id="example-container" style="margin-top: 2rem;">
+                    <div id="example-message" class="message-box">Click "Play Animation" to see the complete insertion process</div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Interactive Demo -->
+            <section class="interactive-slide">
+                <h2>Try It Yourself!</h2>
+                <div class="demo-layout">
+                    <div class="visualization-area">
+                        <div id="tree-container" class="tree-view"></div>
+                        <div id="array-container" class="array-view"></div>
+                    </div>
+
+                    <div class="controls-panel">
+                        <div class="input-section">
+                            <label for="value-input">Enter a value (1-100):</label>
+                            <input type="number" id="value-input" placeholder="e.g., 60" min="1" max="100" aria-label="Value to insert">
+                            <button id="insert-btn" class="btn-primary" aria-label="Insert value">Insert</button>
+                            <button id="reset-btn" class="btn-secondary" aria-label="Reset heap">Reset</button>
+                        </div>
+
+                        <div class="animation-controls">
+                            <h4>Animation Controls</h4>
+                            <div class="control-buttons">
+                                <button id="play-btn" class="btn-control" aria-label="Play animation">▶ Play</button>
+                                <button id="pause-btn" class="btn-control" aria-label="Pause animation">⏸ Pause</button>
+                                <button id="step-forward-btn" class="btn-control" aria-label="Step forward">→ Step</button>
+                                <button id="step-back-btn" class="btn-control" aria-label="Step back">← Back</button>
+                            </div>
+                            <div class="speed-control">
+                                <label for="speed-slider">Speed:</label>
+                                <input type="range" id="speed-slider" min="500" max="2000" value="1000" step="100" aria-label="Animation speed">
+                                <span id="speed-value">1.0x</span>
+                            </div>
+                        </div>
+
+                        <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+                        <div id="animation-message" class="message" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Challenge Scenarios -->
+            <section>
+                <h2>Challenge Scenarios</h2>
+                <p>Test your understanding with these special cases:</p>
+                <div class="challenge-grid">
+                    <div class="challenge-card">
+                        <h3>Scenario 1: Maximum Value</h3>
+                        <p>Insert a value larger than the root</p>
+                        <button class="btn-challenge" onclick="loadScenario(1)">Try: Insert 100</button>
+                        <p class="hint">Expected: Value bubbles all the way to the root</p>
+                    </div>
+
+                    <div class="challenge-card">
+                        <h3>Scenario 2: Minimum Value</h3>
+                        <p>Insert a value smaller than all leaves</p>
+                        <button class="btn-challenge" onclick="loadScenario(2)">Try: Insert 5</button>
+                        <p class="hint">Expected: Value stays at insertion position</p>
+                    </div>
+
+                    <div class="challenge-card">
+                        <h3>Scenario 3: Middle Value</h3>
+                        <p>Insert a value that bubbles partway up</p>
+                        <button class="btn-challenge" onclick="loadScenario(3)">Try: Insert 38</button>
+                        <p class="hint">Expected: Partial bubble-up, then stops</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: Time Complexity Analysis -->
+            <section>
+                <h2>Time Complexity Analysis</h2>
+                <div class="complexity-content">
+                    <h3>Why O(log n)?</h3>
+                    <div class="proof-box">
+                        <p><strong>Key Insight:</strong> Maximum number of swaps = height of the tree</p>
+                        <ul>
+                            <li>A complete binary tree with <em>n</em> nodes has height <code>h = ⌊log₂(n)⌋</code></li>
+                            <li>Bubble-up traverses at most from leaf to root = <em>h</em> levels</li>
+                            <li>Each level requires one comparison and possibly one swap = O(1)</li>
+                            <li>Total: <code>h × O(1) = O(log n)</code></li>
+                        </ul>
+                    </div>
+
+                    <h3>Visual Proof</h3>
+                    <div class="tree-height-demo">
+                        <table class="analysis-table">
+                            <tr>
+                                <th>Heap Size (n)</th>
+                                <th>Tree Height</th>
+                                <th>Max Swaps</th>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>3</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>4</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <td>31</td>
+                                <td>5</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td>1,000</td>
+                                <td>10</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>1,000,000</td>
+                                <td>20</td>
+                                <td>20</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <p class="highlight-text">Even with a million elements, only ~20 swaps needed!</p>
+                </div>
+            </section>
+
+            <!-- Slide 11: Summary & Resources -->
+            <section>
+                <h2>Summary & Next Steps</h2>
+                <div class="summary-content">
+                    <h3>Key Takeaways</h3>
+                    <ul class="key-points">
+                        <li><strong>Heaps are efficient:</strong> O(log n) insertion and extraction</li>
+                        <li><strong>Complete binary tree:</strong> Ensures balanced structure</li>
+                        <li><strong>Bubble-up process:</strong> Restores heap property after insertion</li>
+                        <li><strong>Array representation:</strong> Simple parent/child index formulas</li>
+                    </ul>
+
+                    <h3>Practice Exercises</h3>
+                    <ol>
+                        <li>Implement heap extraction (remove max element)</li>
+                        <li>Convert an array into a heap (heapify)</li>
+                        <li>Implement heap sort algorithm</li>
+                        <li>Build a priority queue using a heap</li>
+                    </ol>
+
+                    <h3>Further Reading</h3>
+                    <ul>
+                        <li>Introduction to Algorithms (CLRS) - Chapter 6</li>
+                        <li>VisuAlgo: Heap Visualizations</li>
+                        <li>LeetCode: Heap/Priority Queue Problems</li>
+                    </ul>
+
+                    <p class="thank-you">Thank you for learning with us!</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+
+    <!-- Custom scripts -->
+    <script src="js/heap.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/animation-controller.js"></script>
+    <script src="js/interactive-demo.js"></script>
+
+    <script>
+        // Initialize Reveal.js
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            controls: true,
+            progress: true,
+            center: true,
+            slideNumber: true
+        });
+
+        // Initialize interactive demo on slide change
+        let currentDemo = null;
+
+        Reveal.on('slidechanged', event => {
+            if (event.currentSlide.classList.contains('interactive-slide')) {
+                if (!currentDemo) {
+                    currentDemo = new InteractiveDemo();
+                    window.currentDemo = currentDemo; // Make accessible globally
+                }
+            }
+        });
+
+        // Placeholder functions for example slides
+        function demonstrateExample() {
+            const msgBox = document.getElementById('example-message');
+            msgBox.textContent = 'Animation would play here - see the interactive demo on the next slide!';
+            msgBox.style.color = '#10b981';
+        }
+
+        function resetExample() {
+            const msgBox = document.getElementById('example-message');
+            msgBox.textContent = 'Click "Play Animation" to see the complete insertion process';
+            msgBox.style.color = '#f0f0f0';
+        }
+
+        function loadScenario(num) {
+            alert(`Scenario ${num} would be loaded in the interactive demo. Navigate to slide 8 to try!`);
+        }
+    </script>
+</body>
+</html>
