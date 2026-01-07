@@ -6,17 +6,20 @@
     background: rgba(255, 255, 255, 0.03);
     border-radius: 12px;
     border: 1px solid rgba(102, 126, 234, 0.2);
-    padding: 1.5rem;
+    padding: 1rem;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 400px;
+    min-height: 250px;
     overflow: auto;
+    position: relative;
 }
 
 .tree-view svg {
     max-width: 100%;
+    max-height: 100%;
     height: auto;
+    width: auto;
 }
 
 /* SVG Node Styles */
@@ -90,23 +93,51 @@
     background: rgba(255, 255, 255, 0.03);
     border-radius: 12px;
     border: 1px solid rgba(102, 126, 234, 0.2);
-    padding: 1.5rem;
+    padding: 1rem;
     overflow-x: auto;
+    overflow-y: hidden;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
 }
 
 .array-view h4 {
     color: #667eea;
-    font-size: 1rem;
-    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
     text-align: center;
+    flex-shrink: 0;
 }
 
 /* Array Container */
 .array-container {
     display: flex;
     gap: 0.5rem;
-    justify-content: center;
-    flex-wrap: wrap;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0.5rem;
+    flex: 1;
+    align-items: center;
+}
+
+/* Custom scrollbar for array container */
+.array-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.array-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.array-container::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 4px;
+}
+
+.array-container::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
 }
 
 /* Array Cell */
@@ -115,7 +146,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 60px;
+    min-width: 70px;
+    width: 70px;
+    flex-shrink: 0;
     background: #1a1a2e;
     border: 2px solid #4a5568;
     border-radius: 8px;
